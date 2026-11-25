@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            background: linear-gradient(135deg, #ffd1dc, #ffb7c5);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            color: #8a1c4a;
+        }
+        
+        /* Password Modal */
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 182, 193, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.5s ease;
+        }
+        
+        .password-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: bounceIn 1s forwards;
+        }
+        
+        .password-content h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #d81b60;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffb7c5;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .password-input:focus {
+            border-color: #d81b60;
+        }
+        
+        .submit-btn {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s, transform 0.2s;
+        }
+        
+        .submit-btn:hover {
+            background: #b71550;
+            transform: scale(1.05);
+        }
+        
+        /* Welcome Screen */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffd1dc, #ffb7c5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 99;
+            transition: opacity 0.8s ease;
+        }
+        
+        .welcome-message {
+            font-family: 'Great Vibes', cursive;
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: #d81b60;
+            text-align: center;
+            animation: pulse 2s infinite, float 3s ease-in-out infinite;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+
+        h2, .song-info h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .content-area h2 {
+            color: #b71550;
+            font-size: clamp(25px, 4vw, 34px);
+            margin-bottom: 18px;
+        }
+
+        .tab, .submit-btn, .password-input {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .letter-content p, .note p {
+            font-size: 18px;
+            line-height: 1.65;
+        }
+
+        .letter h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+        }
+
+        /* Main Content */
+        .container {
+            width: 100%;
+            max-width: 900px;
+            padding: 20px;
+            margin-top: 50px;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            background: rgba(255, 255, 255, 0.7);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #d81b60;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-3px);
+        }
+        
+        .tab.active {
+            background: white;
+            color: #d81b60;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .content-area {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            min-height: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.45s ease both;
+        }
+        
+        /* Love Letter Tab */
+        .letter {
+            padding: 10px;
+            background: #fff5f7;
+            border-radius: 15px;
+            border: 2px dashed #ffb7c5;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .letter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .letter h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            color: #d81b60;
+        }
+        
+        .letter-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .letter.expanded .letter-content {
+            max-height: 5000px;
+        }
+        
+        /* Music Tab */
+        .song {
+            background: #f8e8ee;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .song-icon {
+            font-size: 24px;
+            color: #d81b60;
+        }
+        
+        .song-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .song-info p {
+            color: #888;
+            font-size: 14px;
+        }
+        
+        /* Notes Tab */
+        .note {
+            background: #fce4ec;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #d81b60;
+        }
+        
+        /* Du fond du COEUR Tab */
+        #fond-coeur {
+            position: relative;
+            height: 450px;
+            min-height: 450px;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 183, 197, 0.28);
+            box-shadow: 0 0 24px rgba(216, 27, 96, 0.22), inset 0 0 28px rgba(216, 27, 96, 0.08);
+        }
+
+        #heart {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+        }
+
+        /* Gallery Tab */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 200px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+
+        .gallery-item { cursor: zoom-in; }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            padding: 56px 58px 28px;
+            background: rgba(24, 5, 14, 0.94);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .lightbox.open { opacity: 1; visibility: visible; }
+
+        .lightbox img {
+            display: block;
+            max-width: min(100%, 900px);
+            max-height: 78vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .lightbox-caption {
+            color: #fff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 21px;
+            text-align: center;
+        }
+
+        .lightbox-close, .lightbox-nav {
+            position: absolute;
+            border: 0;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.14);
+            cursor: pointer;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .lightbox-close:hover, .lightbox-nav:hover {
+            background: rgba(216, 27, 96, 0.8);
+        }
+
+        .lightbox-close {
+            top: 18px;
+            right: 20px;
+            width: 42px;
+            height: 42px;
+            font-size: 30px;
+            line-height: 1;
+        }
+
+        .lightbox-nav {
+            top: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 34px;
+            transform: translateY(-50%);
+        }
+
+        .lightbox-prev { left: 12px; }
+        .lightbox-next { right: 12px; }
+        body.lightbox-open { overflow: hidden; }
+
+        @media (max-width: 600px) {
+            .lightbox { padding: 58px 42px 24px; }
+            .lightbox img { max-height: 70vh; }
+            .lightbox-nav {
+                width: 36px;
+                height: 36px;
+                font-size: 27px;
+            }
+        }
+
+        /* Decorative Elements */
+        .heart, .teddy-bear {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+        
+        .heart {
+            color: #d81b60;
+            font-size: 24px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .teddy-bear {
+            font-size: 32px;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        /* Animations */
+        @keyframes bounceIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            60% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .welcome-message {
+                font-size: clamp(38px, 10vw, 56px);
+                padding: 0 18px;
+                text-align: center;
+            }
+
+            .container {
+                padding: 12px;
+                margin: 18px auto 28px;
+            }
+
+            .tabs {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+                margin-bottom: 16px;
+            }
+
+            .tab {
+                width: 100%;
+                min-height: 46px;
+                justify-content: center;
+                padding: 10px 8px;
+                font-size: 13px;
+                gap: 5px;
+            }
+
+            .content-area {
+                padding: 18px;
+                min-height: 320px;
+                border-radius: 16px;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .gallery-item {
+                height: clamp(125px, 38vw, 190px);
+            }
+
+            #fond-coeur {
+                height: 360px;
+                min-height: 360px;
+            }
+
+            .song {
+                gap: 10px;
+                padding: 12px;
+            }
+
+            .letter {
+                padding: 14px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .tabs {
+                grid-template-columns: 1fr;
+            }
+
+            .content-area {
+                padding: 14px;
+            }
+
+            .letter-header {
+                align-items: flex-start;
+                gap: 8px;
+                flex-direction: column;
+            }
+        }
+
+            .letter-content p {
+                margin-bottom: 18px;
+                line-height: 1.8;
+            }
+
+            .highlight-paragraph {
+                color: #c2185b;
+                font-size: 23px !important;
+                text-align: center;
+                margin: 28px 0 !important;
+            }
+
+            .letter-signature {
+                margin-top: 35px;
+                text-align: right;
+            }
+
+            .signature-name {
+                font-family: 'Great Vibes', cursive;
+                font-size: 38px !important;
+             color: #c2185b;
+            }
+
+    </style>
+</head>
+<body>
+    <!-- Password Modal -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-content">
+            <h2>Enter the secret code</h2>
+            <input type="password" class="password-input" id="passwordInput" placeholder="Réecris vastefairefoutre ...">
+            <button class="submit-btn" id="submitPassword">Enter</button>
+        </div>
+    </div>
+    
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <h1 class="welcome-message">Welcome my love, enjoy your stay</h1>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container" id="mainContent" style="display: none;">
+        <div class="tabs">
+            <button class="tab active" data-tab="love-letter">
+                <span>❤️</span> Love Letter
+            </button>
+            <button class="tab" data-tab="music">
+                <span>🎵</span> Music
+            </button>
+            <button class="tab" data-tab="notes">
+                <span>📝</span> Notes
+            </button>
+            <button class="tab" data-tab="gallery">
+                <span>🌷</span> Gallery
+            </button>
+            <button class="tab" data-tab="fond-coeur">
+                <span>💞</span> Du fond du COEUR
+            </button>
+        </div>
+        
+        <div class="content-area">
+            <!-- Love Letter Tab -->
+            <div class="tab-content active" id="love-letter">
+                <h2>My Dearest</h2>
+                <div class="letter" id="loveLetter">
+                    <div class="letter-header">
+                        <h3>A Letter For You</h3>
+                        <span>👇 Click to open</span>
+                    </div>
+
+                    <div class="letter-content">
+
+                        <p>Je sais que tafahoatran'ny zakan'ialahy ny ditrako.</p>
+                    
+                        <p>Et je sais que tu dois probablement te demander pourquoi tu dois encore supporter tout ça. Peut-être même que tu te dis que tu mérites mieux. Mieux que cette situation, mieux que ces déceptions, et peut-être même mieux que moi.</p>
+                    
+                        <p>Et tu sais quoi ? Je ne vais pas essayer de te convaincre du contraire.</p>
+                    
+                        <p>Je sais que certaines choses ne s'effacent pas simplement avec quelques mots. Je sais aussi qu'expliquer mes raisons ne changera pas forcément ce que tu as ressenti. Et je ne veux pas utiliser des explications pour diminuer la portée de ce que j'ai fait.</p>
+                    
+                        <p>Je ne vais pas non plus te demander de faire comme si rien ne s'était passé.</p>
+                    
+                        <p>Je ne dirai pas directement ce que tu as probablement déjà entendu plusieurs fois. Pas parce que je ne le pense pas, mais parce que je sais que les mots finissent par perdre leur valeur lorsqu'ils ne sont pas suivis de quelque chose de concret.</p>
+                    
+                        <p>Mais sache une chose : je mesure davantage aujourd'hui ce que j'aurais dû préserver.</p>
+                    
+                        <p>Ces derniers jours, il y a quelque chose qui ne va pas. Je suis là, je fais mes journées, je parle, je continue mes occupations... mais il manque quelque chose à tout ça.</p>
+                    
+                        <p class="highlight-paragraph"><strong>Tu me manques.</strong></p>
+                    
+                        <p>Tes monimonina, ta voix, tes petites habitudes, tes pas, nos conversations qui n'avaient parfois aucun sens, et même ces petits moments ordinaires auxquels je ne prêtais probablement pas assez attention.</p>
+                    
+                        <p>C'est étrange comme on peut parfois ne réaliser la valeur de certaines choses qu'une fois qu'elles ne sont plus aussi accessibles.</p>
+                    
+                        <p>Je repense à nous. À tout ce qu'on a traversé, aux moments où on pensait que rien ne pourrait nous atteindre, aux disputes qu'on a réussi à dépasser et à toutes ces fois où on a fini par se retrouver.</p>
+                    
+                        <p><em>We've been through so much together. Not everything was easy, not everything was perfect, but there was always something worth holding on to.</em></p>
+                    
+                        <p>Et je ne veux pas réduire notre histoire à nos mauvais moments.</p>
+                    
+                        <p>Je ne sais pas exactement comment les choses vont évoluer. Je ne sais pas combien de temps il faudra, ni même si tu as encore envie de parcourir ce chemin avec moi.</p>
+                    
+                        <p>Mais si tu m'en laisses l'occasion, j'aimerais te montrer que j'ai compris certaines choses. Pas avec de grandes promesses, pas avec des mots joliment arrangés, mais avec ma façon d'agir, de t'écouter et de prendre soin de ce qu'on a construit.</p>
+                    
+                        <p>Je ne t'écris pas pour te demander d'oublier. Encore moins pour te demander de revenir à la normale comme si tout allait bien.</p>
+                    
+                        <p>Je voulais simplement que tu saches que, derrière mon silence, mes maladresses et tout ce que je n'arrive pas toujours à exprimer correctement, il y a quelqu'un qui tient profondément à toi.</p>
+                    
+                        <p>Tu m'as fait découvrir des formes de bonheur que je ne savais même pas apprécier à leur juste valeur. Et je garde précieusement tous ces moments, même ceux qui peuvent sembler insignifiants.</p>
+                    
+                        <p><em>I don't know what tomorrow holds for us. But I know that what we've shared has never been insignificant to me.</em></p>
+                    
+                        <p>Et si je pouvais changer quelque chose, ce ne serait pas seulement de retrouver les beaux moments. Ce serait aussi de mieux comprendre ce que j'aurais dû faire pour ne pas en arriver là.</p>
+                    
+                        <p class="highlight-paragraph"><strong><em>I still choose to believe that something beautiful can come from two people willing to understand, grow and do better.</em></strong></p>
+                    
+                        <p>Prends le temps qu'il te faut. Je ne veux pas précipiter tes sentiments ni te demander une réponse que tu n'es peut-être pas prête à donner.</p>
+                    
+                        <p>Je voulais simplement te laisser ces quelques mots, parce que certaines choses méritent d'être dites, même lorsqu'on ne sait pas exactement comment les dire.</p>
+                    
+                        <div class="letter-signature">
+                            <p>Forever yours,</p>
+                            <p class="signature-name">Me.</p>
+                        </div>
+                    
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <!-- Music Tab -->
+            <div class="tab-content" id="music">
+                <h2>Some of these songs that remind me of you</h2>
+                <div class="song">
+                    <div class="song-icon">🎵</div>
+                    <div class="song-info">
+                        <h4>Dance dance Vampira</h4>
+                        <p>by You and Me🤣</p>
+                    </div>
+                </div>
+                <div class="song">
+                    <div class="song-icon">🎵</div>
+                    <div class="song-info">
+                        <h4>You're still the ONE</h4>
+                        <p>by Shania Twain</p>
+                    </div>
+                </div>
+                <div class="song">
+                    <div class="song-icon">🎵</div>
+                    <div class="song-info">
+                        <h4>Ianao</h4>
+                        <p>by 'Zay</p>
+                    </div>
+                </div>
+                <div class="song">
+                    <div class="song-icon">🎵</div>
+                    <div class="song-info">
+                        <h4>Jamba</h4>
+                        <p>by Mahaleo</p>
+                    </div>
+                </div>                
+                <div class="song">
+                    <div class="song-icon">🎵</div>
+                    <div class="song-info">
+                        <h4>Sitrany zaho mangina🙄</h4>
+                        <p>by Jean Aimé</p>
+                    </div>
+                </div>
+                <div class="song">
+                    <div class="song-icon">🎵</div>
+                    <div class="song-info">
+                        <h4>Parce que c'est toi!</h4>
+                        <p>by Axelle Red</p>
+                    </div>
+                </div>
+                <div class="song">
+                    <div class="song-icon">🎵</div>
+                    <div class="song-info">
+                        <h4>Jômbilo Voatory😒</h4>
+                        <p>by Wendy Catalina😒</p>
+                    </div>
+                </div>
+                <div class="song">
+                    <div class="song-icon">🎵</div>
+                    <div class="song-info">
+                        <h4>Alondrano</h4>
+                        <p>by Tselatra</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Notes Tab -->
+            <div class="tab-content" id="notes">
+                <h2>Some reminders</h2>
+                <div class="note">
+                    <p>Take care always</p>
+                </div>
+                <div class="note">
+                    <p>Eat on time</p>
+                </div>
+                <div class="note">
+                    <p>Sleep well</p>
+                </div>
+                <div class="note">
+                    <p>Don't stay up late</p>
+                </div>
+                <div class="note">
+                    <p>I'm right here wainting for You</p>
+                </div>
+                <div class="note">
+                    <p>I'm yours... Always</p>
+                </div>
+            </div>
+            
+            <!-- Gallery Tab -->
+            <div class="tab-content" id="gallery">
+                <h2>Some of OUR memories🥰</h2>
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="./assets/pictures/1.jpeg" alt="Sortie de promotion">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./assets/pictures/3.jpg" alt="Notre birthday Cake">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./assets/pictures/7.jpeg" alt="Flou">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./assets/pictures/4.jpeg" alt="A ta source">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./assets/pictures/6.jpg" alt="Mes amours">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./assets/pictures/2.jpeg" alt="Chez Iarivo Anosy">
+                    </div>
+                </div>
+            </div>
+            <!-- Du fond du COEUR Tab -->
+            <div class="tab-content" id="fond-coeur">
+                <canvas id="heart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+    
+
+    <div class="lightbox" id="galleryLightbox" aria-hidden="true">
+        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fermer">×</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Photo précédente">‹</button>
+        <img id="lightboxImage" src="" alt="Photo agrandie">
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Photo suivante">›</button>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+
+    <!-- Decorative elements -->
+    <div class="heart" style="top: 10%; left: 5%;">❤️</div>
+    <div class="heart" style="top: 20%; right: 10%;">❤️</div>
+    <div class="heart" style="bottom: 15%; left: 15%;">❤️</div>
+    <div class="teddy-bear" style="top: 30%; left: 10%;">🧸</div>
+    <div class="teddy-bear" style="bottom: 10%; right: 5%;">🧸</div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Password check
+            const passwordModal = document.getElementById('passwordModal');
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const mainContent = document.getElementById('mainContent');
+            const passwordInput = document.getElementById('passwordInput');
+            const submitPassword = document.getElementById('submitPassword');
+            
+            submitPassword.addEventListener('click', function() {
+                if (passwordInput.value.toLowerCase() === 'vastefairefoutre') {
+                    passwordModal.style.opacity = '0';
+                    setTimeout(() => {
+                        passwordModal.style.display = 'none';
+                        welcomeScreen.style.display = 'flex';
+                        
+                        setTimeout(() => {
+                            welcomeScreen.style.opacity = '0';
+                            setTimeout(() => {
+                                welcomeScreen.style.display = 'none';
+                                mainContent.style.display = 'block';
+                            }, 800);
+                        }, 2500);
+                    }, 500);
+                } else {
+                    passwordInput.value = '';
+                    passwordInput.placeholder = 'Try again, my love...';
+                    passwordInput.style.borderColor = '#ff4d4d';
+                    setTimeout(() => {
+                        passwordInput.style.borderColor = '#ffb7c5';
+                        passwordInput.placeholder = 'Our special word...';
+                    }, 1500);
+                }
+            });
+            
+            // Allow Enter key to submit password
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    submitPassword.click();
+                }
+            });
+            
+            // Tab switching
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === targetTab) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+
+            
+
+            // Original Canvas heart animation
+            window.requestAnimationFrame =
+                window.__requestAnimationFrame ||
+                window.requestAnimationFrame ||
+                window.webkitRequestAnimationFrame ||
+                window.mozRequestAnimationFrame ||
+                window.oRequestAnimationFrame ||
+                window.msRequestAnimationFrame ||
+                (function () {
+                    return function (callback, element) {
+                        var lastTime = element.__lastTime;
+                        if (lastTime === undefined) lastTime = 0;
+                        var currTime = Date.now();
+                        var timeToCall = Math.max(1, 33 - (currTime - lastTime));
+                        window.setTimeout(callback, timeToCall);
+                        element.__lastTime = currTime + timeToCall;
+                    };
+                })();
+
+            window.isDevice = (/android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(((navigator.userAgent || navigator.vendor || window.opera)).toLowerCase()));
+
+            var heartLoaded = false;
+
+            var initHeart = function () {
+                if (heartLoaded) return;
+
+                var canvas = document.getElementById('heart');
+                if (!canvas) return;
+
+                var rect = canvas.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+
+                heartLoaded = true;
+                var mobile = window.isDevice;
+                var koef = mobile ? 0.5 : 1;
+                var ctx = canvas.getContext('2d');
+
+                // Canvas dimensions are taken from its tab, not the whole browser window.
+                var width = canvas.width = koef * rect.width;
+                var height = canvas.height = koef * rect.height;
+                var rand = Math.random;
+
+                ctx.fillStyle = "rgba(0,0,0,1)";
+                ctx.fillRect(0, 0, width, height);
+
+                var heartPosition = function (rad) {
+                    return [
+                        Math.pow(Math.sin(rad), 3),
+                        -(15 * Math.cos(rad) - 5 * Math.cos(2 * rad) - 2 * Math.cos(3 * rad) - Math.cos(4 * rad))
+                    ];
+                };
+
+                var scaleAndTranslate = function (pos, sx, sy, dx, dy) {
+                    return [dx + pos[0] * sx, dy + pos[1] * sy];
+                };
+
+                window.addEventListener('resize', function () {
+                    var newRect = canvas.getBoundingClientRect();
+                    width = canvas.width = koef * newRect.width;
+                    height = canvas.height = koef * newRect.height;
+                    ctx.fillStyle = "rgba(0,0,0,1)";
+                    ctx.fillRect(0, 0, width, height);
+                });
+
+                var traceCount = mobile ? 20 : 50;
+                var pointsOrigin = [];
+                var i;
+                var dr = mobile ? 0.3 : 0.1;
+
+                for (i = 0; i < Math.PI * 2; i += dr) pointsOrigin.push(scaleAndTranslate(heartPosition(i), 210, 13, 0, 0));
+                for (i = 0; i < Math.PI * 2; i += dr) pointsOrigin.push(scaleAndTranslate(heartPosition(i), 150, 9, 0, 0));
+                for (i = 0; i < Math.PI * 2; i += dr) pointsOrigin.push(scaleAndTranslate(heartPosition(i), 90, 5, 0, 0));
+
+                var heartPointsCount = pointsOrigin.length;
+                var targetPoints = [];
+
+                var pulse = function (kx, ky) {
+                    for (i = 0; i < pointsOrigin.length; i++) {
+                        targetPoints[i] = [];
+                        targetPoints[i][0] = kx * pointsOrigin[i][0] + width / 2;
+                        targetPoints[i][1] = ky * pointsOrigin[i][1] + height / 2;
+                    }
+                };
+
+                var e = [];
+                for (i = 0; i < heartPointsCount; i++) {
+                    var x = rand() * width;
+                    var y = rand() * height;
+                    e[i] = {
+                        vx: 0,
+                        vy: 0,
+                        R: 2,
+                        speed: rand() + 5,
+                        q: ~~(rand() * heartPointsCount),
+                        D: 2 * (i % 2) - 1,
+                        force: 0.2 * rand() + 0.7,
+                        f: "hsla(0," + ~~(40 * rand() + 100) + "%," + ~~(60 * rand() + 20) + "%,.3)",
+                        trace: []
+                    };
+                    for (var k = 0; k < traceCount; k++) e[i].trace[k] = { x: x, y: y };
+                }
+
+                var config = {
+                    traceK: 0.4,
+                    timeDelta: 0.01
+                };
+
+                var time = 0;
+                var loop = function () {
+                    var n = -Math.cos(time);
+                    pulse((1 + n) * .5, (1 + n) * .5);
+                    time += ((Math.sin(time)) < 0 ? 9 : (n > 0.8) ? .2 : 1) * config.timeDelta;
+
+                    ctx.fillStyle = "rgba(0,0,0,.1)";
+                    ctx.fillRect(0, 0, width, height);
+
+                    for (i = e.length; i--;) {
+                        var u = e[i];
+                        var q = targetPoints[u.q];
+                        var dx = u.trace[0].x - q[0];
+                        var dy = u.trace[0].y - q[1];
+                        var length = Math.sqrt(dx * dx + dy * dy);
+
+                        if (10 > length) {
+                            if (0.95 < rand()) {
+                                u.q = ~~(rand() * heartPointsCount);
+                            } else {
+                                if (0.99 < rand()) u.D *= -1;
+                                u.q += u.D;
+                                u.q %= heartPointsCount;
+                                if (0 > u.q) u.q += heartPointsCount;
+                            }
+                        }
+
+                        u.vx += -dx / length * u.speed;
+                        u.vy += -dy / length * u.speed;
+                        u.trace[0].x += u.vx;
+                        u.trace[0].y += u.vy;
+                        u.vx *= u.force;
+                        u.vy *= u.force;
+
+                        for (k = 0; k < u.trace.length - 1;) {
+                            var T = u.trace[k];
+                            var N = u.trace[++k];
+                            N.x -= config.traceK * (N.x - T.x);
+                            N.y -= config.traceK * (N.y - T.y);
+                        }
+
+                        ctx.fillStyle = u.f;
+                        for (k = 0; k < u.trace.length; k++) {
+                            ctx.fillRect(u.trace[k].x, u.trace[k].y, 1, 1);
+                        }
+                    }
+
+                    window.requestAnimationFrame(loop, canvas);
+                };
+                loop();
+            };
+
+            // The tab is made visible by the tab-switching handler above.
+            var heartTabButton = document.querySelector('[data-tab="fond-coeur"]');
+            if (heartTabButton) {
+                heartTabButton.addEventListener('click', function () {
+                    window.requestAnimationFrame(function () {
+                        initHeart();
+                    }, document.getElementById('heart'));
+                });
+            }
+
+
+            // Gallery lightbox: enlarge photos and navigate through the gallery.
+            const galleryImages = Array.from(document.querySelectorAll('.gallery-item img'));
+            const lightbox = document.getElementById('galleryLightbox');
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const lightboxClose = document.getElementById('lightboxClose');
+            const lightboxPrev = document.getElementById('lightboxPrev');
+            const lightboxNext = document.getElementById('lightboxNext');
+            let currentGalleryIndex = 0;
+
+            function showGalleryImage(index) {
+                if (!galleryImages.length) return;
+                currentGalleryIndex = (index + galleryImages.length) % galleryImages.length;
+                const selectedImage = galleryImages[currentGalleryIndex];
+                lightboxImage.src = selectedImage.src;
+                lightboxImage.alt = selectedImage.alt || 'Photo de la galerie';
+                lightboxCaption.textContent = selectedImage.alt || '';
+            }
+
+            function openLightbox(index) {
+                showGalleryImage(index);
+                lightbox.classList.add('open');
+                lightbox.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('lightbox-open');
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lightbox.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('lightbox-open');
+            }
+
+            galleryImages.forEach((image, index) => {
+                image.addEventListener('click', () => openLightbox(index));
+            });
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightboxPrev.addEventListener('click', () => showGalleryImage(currentGalleryIndex - 1));
+            lightboxNext.addEventListener('click', () => showGalleryImage(currentGalleryIndex + 1));
+
+            lightbox.addEventListener('click', (event) => {
+                if (event.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (!lightbox.classList.contains('open')) return;
+                if (event.key === 'Escape') closeLightbox();
+                if (event.key === 'ArrowLeft') showGalleryImage(currentGalleryIndex - 1);
+                if (event.key === 'ArrowRight') showGalleryImage(currentGalleryIndex + 1);
+            });
+
+            // Expandable love letter
+            const loveLetter = document.getElementById('loveLetter');
+            loveLetter.addEventListener('click', function() {
+                this.classList.toggle('expanded');
+            });
+            
+            // Add floating decorative elements
+            function addFloatingElements() {
+                for (let i = 0; i < 15; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    document.body.appendChild(heart);
+                }
+                
+                for (let i = 0; i < 5; i++) {
+                    const teddy = document.createElement('div');
+                    teddy.classList.add('teddy-bear');
+                    teddy.innerHTML = '🧸';
+                    teddy.style.left = Math.random() * 100 + '%';
+                    teddy.style.top = Math.random() * 100 + '%';
+                    teddy.style.animationDelay = Math.random() * 5 + 's';
+                    document.body.appendChild(teddy);
+                }
+            }
+            
+            addFloatingElements();
+        });
+    </script>
+</body>
+</html>
